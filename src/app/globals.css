@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f7f3ea;
+  --color-ivory-soft: #fffaf0;
+  --color-paper: #fffdf7;
+  --color-emerald: #064e3b;
+  --color-emerald-deep: #043a2c;
+  --color-emerald-bright: #00a86b;
+  --color-dark: #050a08;
+  --color-dark-card: #0d1a14;
+  --color-neon: #a3e635;
+  --color-orange: #f97316;
+  --color-blue-badge: #dbeafe;
+  --color-blue-text: #1d4ed8;
+  --color-ink: #10231c;
+  --color-ink-soft: #1c3a2f;
+  --color-muted: #5b6b63;
+  --color-line: #e6ddc9;
+
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 18px 44px rgba(12, 40, 28, 0.08);
+  --shadow-neon:
+    0 0 0 1px rgba(163, 230, 53, 0.22), 0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 44px rgba(163, 230, 53, 0.12);
+
+  --animate-rise: rise 0.55s ease both;
+  --animate-glow: glow 4s ease-in-out infinite;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), var(--font-myanmar), ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.35;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background: var(--color-neon);
+    color: var(--color-dark);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-emerald-bright);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Burmese glyphs stack above and below the baseline, so they need more air. */
+  [lang="my"] {
+    line-height: 1.7;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(1160px, 100% - 2.5rem);
+    margin-inline: auto;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.98rem] font-bold leading-snug transition-colors duration-150;
+  }
+
+  .btn-order {
+    @apply bg-orange text-dark shadow-[0_10px_24px_rgba(249,115,22,0.32)] hover:bg-orange/90;
+  }
+
+  .btn-dark {
+    @apply bg-dark text-neon shadow-neon hover:bg-dark-card;
+  }
+
+  .btn-ghost {
+    @apply text-ink ring-1 ring-line ring-inset hover:text-emerald hover:ring-emerald;
+  }
+
+  .btn-soft {
+    @apply bg-white/10 text-white ring-1 ring-white/20 ring-inset hover:bg-white/15;
+  }
+
+  .btn-disabled {
+    @apply cursor-not-allowed bg-white/5 text-white/45 ring-1 ring-white/10 ring-inset shadow-none;
+  }
+
+  .hero-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(560px 380px at 88% 8%, rgba(163, 230, 53, 0.2), transparent 65%),
+      radial-gradient(480px 340px at 4% 92%, rgba(0, 168, 107, 0.12), transparent 65%);
+  }
+
+  .dark-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(640px 420px at 12% 0%, rgba(163, 230, 53, 0.14), transparent 62%),
+      radial-gradient(560px 420px at 96% 100%, rgba(0, 168, 107, 0.12), transparent 62%);
+  }
+}
+
+@utility text-glow {
+  text-shadow: 0 0 26px rgba(163, 230, 53, 0.35);
+}

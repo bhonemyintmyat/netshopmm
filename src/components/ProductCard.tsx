@@ -1,0 +1,162 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import PackageToggle from "./PackageToggle";
+import { ArrowRightIcon, BoltIcon, ShieldCheckIcon } from "./icons";
+import { formatPrice } from "@/lib/formatPrice";
+import { isAvailable, type Product, type ProductCategory } from "@/data/products";
+
+const categoryVisual: Record<ProductCategory, { initials: string; gradient: string }> = {
+  VPN: { initials: "V", gradient: "bg-[linear-gradient(145deg,#0a7a54,#04382a)]" },
+  AI: { initials: "M", gradient: "bg-[linear-gradient(145deg,#38bdf8,#2563eb)]" },
+  Creator: { initials: "C", gradient: "bg-[linear-gradient(145deg,#7c3aed,#06b6d4)]" },
+  Music: { initials: "S", gradient: "bg-[linear-gradient(145deg,#16a34a,#065f46)]" },
+  Study: { initials: "D", gradient: "bg-[linear-gradient(145deg,#84cc16,#15803d)]" },
+  Streaming: { initials: "Y", gradient: "bg-[linear-gradient(145deg,#ef4444,#991b1b)]" },
+};
+
+type ProductCardProps = {
+  product: Product;
+  featured?: boolean;
+};
+
+export default function ProductCard({ product, featured = false }: ProductCardProps) {
+  const available = isAvailable(product);
+  const defaultIndex = Math.max(
+    0,
+    product.packages.findIndex((item) => item.bestValue),
+  );
+  const [selected, setSelected] = useState(defaultIndex);
+  const pack = product.packages[selected];
+  const visual = categoryVisual[product.category];
+
+  return (
+    <article
+      className={`flex flex-col gap-3.5 rounded-card border p-6 ${
+        featured
+          ? "border-neon/20 bg-[radial-gradient(420px_260px_at_92%_0%,rgba(163,230,53,0.16),transparent_65%),linear-gradient(150deg,#0a1712,#050a08)] text-[#eafff4] shadow-neon md:col-span-2"
+          : available
+            ? "border-line bg-paper shadow-soft"
+            : "border-dashed border-line bg-ivory-soft/40"
+      }`}
+    >
+      <div className="flex items-start gap-3.5">
+        <span
+          aria-hidden="true"
+          className={`grid h-13 w-13 shrink-0 place-items-center rounded-2xl text-xl font-extrabold text-white ${visual.gradient} ${
+            available ? "" : "opacity-70 saturate-50"
+          }`}
+        >
+          {visual.initials}
+        </span>
+        <div className="min-w-0">
+          <p
+            className={`text-[0.78rem] font-bold tracking-[0.06em] uppercase ${
+              featured ? "text-neon" : "text-emerald"
+            }`}
+          >
+            {product.category}
+          </p>
+          <h3 className="text-[1.18rem] leading-tight font-extrabold">
+            <Link href={`/products/${product.slug}`} className="hover:underline">
+              {product.name}
+            </Link>
+          </h3>
+        </div>
+        <span
+          className={`ml-auto shrink-0 rounded-full px-2.5 py-1 text-[0.7rem] font-extrabold tracking-wide ${
+            available
+              ? featured
+                ? "bg-neon/15 text-neon"
+                : "bg-blue-badge text-blue-text"
+              : "border border-line bg-ivory-soft text-[#6b5d2f]"
+          }`}
+        >
+          {available ? "Available" : "Coming soon"}
+        </span>
+      </div>
+
+      <p className={`text-sm ${featured ? "text-[#a9cbb8]" : "text-muted"}`}>
+        {product.shortDescription}
+      </p>
+
+      {available && pack ? (
+        <>
+          <PackageToggle
+            packages={product.packages}
+            value={selected}
+            onChange={setSelected}
+            tone={featured ? "dark" : "light"}
+            idPrefix={product.slug}
+          />
+
+          <div className="mt-auto flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-1">
+            <span className={`text-[1.9rem] font-extrabold tracking-tight ${featured ? "text-neon" : "text-ink"}`}>
+              {formatPrice(pack.priceKs)}
+            </span>
+            <span className={`text-sm font-semibold ${featured ? "text-[#93bda6]" : "text-muted"}`}>
+              {pack.duration}
+            </span>
+            {pack.note ? (
+              <span
+                className={`rounded-full px-2.5 py-1 text-[0.72rem] font-extrabold ${
+                  featured ? "bg-orange/15 text-[#ffb27a]" : "bg-orange/10 text-[#92400e]"
+                }`}
+              >
+                {pack.note}
+              </span>
+            ) : null}
+          </div>
+        </>
+      ) : null}
+
+      <dl className={`grid gap-1.5 text-sm ${featured ? "text-[#a9cbb8]" : "text-muted"}`}>
+        <div className="flex items-start gap-2">
+          <dt className="sr-only">Warranty</dt>
+          <ShieldCheckIcon
+            width={16}
+            height={16}
+            className={`mt-1 shrink-0 ${featured ? "text-neon" : "text-emerald"}`}
+          />
+          <dd>{product.warranty}</dd>
+        </div>
+        <div className="flex items-start gap-2">
+          <dt className="sr-only">Delivery</dt>
+          <BoltIcon
+            width={16}
+            height={16}
+            className={`mt-1 shrink-0 ${featured ? "text-neon" : "text-emerald"}`}
+          />
+          <dd>{product.delivery}</dd>
+        </div>
+      </dl>
+
+      {available ? (
+        <Link
+          href={`/?product=${product.slug}&package=${selected}#order`}
+          className={`btn mt-1 w-full ${featured ? "bg-neon text-dark hover:bg-neon/90" : "btn-dark"}`}
+        >
+          Order this package
+          <ArrowRightIcon width={17} height={17} />
+        </Link>
+      ) : (
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+          <Link
+            href={`/?product=${product.slug}#order`}
+            className="inline-flex min-h-11 items-center gap-1.5 py-2 text-sm font-bold text-emerald hover:underline"
+          >
+            Ask about availability
+            <ArrowRightIcon width={16} height={16} />
+          </Link>
+          <Link
+            href={`/products/${product.slug}`}
+            className="inline-flex min-h-11 items-center py-2 text-sm font-semibold text-muted hover:text-emerald hover:underline"
+          >
+            Details
+          </Link>
+        </div>
+      )}
+    </article>
+  );
+}
