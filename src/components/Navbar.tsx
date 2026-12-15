@@ -28,7 +28,14 @@ export default function Navbar() {
           onClick={() => setOpen(false)}
           className="flex shrink-0 items-center gap-2.5 rounded-lg font-extrabold tracking-wide"
         >
-          <Image src="/logo.svg" alt="" width={40} height={40} className="h-10 w-10 shrink-0" priority />
+          <Image
+            src="/logo-mark.png"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 shrink-0 rounded-[10px] object-cover"
+            priority
+          />
           <span className="leading-tight">
             <span className="block text-[1.05rem]">NETSHOP MM</span>
             <span className="hidden text-[0.66rem] font-semibold tracking-[0.14em] text-muted sm:block">

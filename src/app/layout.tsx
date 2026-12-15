@@ -33,8 +33,9 @@ export const metadata: Metadata = {
     "V2Ray Myanmar",
   ],
   icons: {
-    icon: "/logo.svg",
-    shortcut: "/logo.svg",
+    icon: "/logo-mark.png",
+    shortcut: "/logo-mark.png",
+    apple: "/logo-mark.png",
   },
   openGraph: {
     type: "website",

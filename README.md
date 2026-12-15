@@ -47,8 +47,9 @@ src/
   lib/formatPrice.ts        Kyat formatting
   lib/orderMessage.ts       Burmese order-message builder
 public/
-  hero-shield.webp          hero artwork
-  logo.svg                  favicon / brand mark
+  hero-shield.jpg           hero artwork
+  logo-mark.png             cropped brand mark (navbar + favicon)
+  logo.jpg                  original logo source image
 ```
 
 All product pages are statically generated with `generateStaticParams`.

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CheckIcon } from "./icons";
-import { formatPrice } from "@/lib/formatPrice";
 
 const trustPoints = ["Clear price", "Fast delivery", "Warranty stated per product", "Setup help"];
 
@@ -53,39 +52,20 @@ export default function Hero() {
           </ul>
         </div>
 
-        <div className="relative mx-auto aspect-[1/1.02] w-full max-w-[560px] overflow-hidden rounded-[28px] bg-dark shadow-neon lg:max-w-none">
-          <Image
-            src="/hero-shield.webp"
-            alt="Neon-lit shield artwork representing NetShop MM digital subscriptions"
-            fill
-            priority
-            sizes="(min-width: 1024px) 45vw, (min-width: 640px) 560px, 100vw"
-            className="object-cover"
-          />
+        <div className="relative mx-auto w-full max-w-[420px]">
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-dark via-dark/20 to-transparent"
+            className="absolute -inset-4 -z-10 rounded-[36px] bg-emerald/10 blur-2xl"
           />
-
-          <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-neon/25 bg-dark/75 px-3.5 py-2 text-xs font-bold text-[#eafff4] backdrop-blur">
-            <span className="animate-glow h-2 w-2 rounded-full bg-neon shadow-[0_0_10px_#a3e635]" />
-            Singapore Server
-          </span>
-          <span className="absolute top-4 right-4 inline-flex items-center rounded-full border border-neon/25 bg-dark/75 px-3.5 py-2 text-xs font-bold text-neon backdrop-blur">
-            Low Ping
-          </span>
-
-          <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center gap-3 rounded-2xl border border-neon/25 bg-dark-card/85 p-4 text-[#eafff4] backdrop-blur-md">
-            <div>
-              <p className="text-xs font-semibold text-[#9fd8bd]">Best seller</p>
-              <p className="text-[1.02rem] leading-tight font-extrabold">VPN Singapore</p>
-            </div>
-            <div className="ml-auto text-right">
-              <p className="text-[1.25rem] font-extrabold tracking-tight text-neon">
-                {formatPrice(5000)}
-              </p>
-              <p className="text-xs text-[#9fd8bd]">from 1 month</p>
-            </div>
+          <div className="relative aspect-[3/4] overflow-hidden rounded-[28px] bg-paper ring-1 ring-line shadow-[0_24px_60px_-24px_rgba(5,10,8,0.45)]">
+            <Image
+              src="/hero-shield.jpg"
+              alt="NetShop MM VPN package prices: 1 month 5,000 Ks, 3 months 13,000 Ks, 6 months 24,000 Ks, with Android, iPhone, Windows, and Mac support"
+              fill
+              priority
+              sizes="(min-width: 1024px) 420px, 100vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </div>
