@@ -198,20 +198,23 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
 
             <div className="mt-4">
               <label htmlFor="order-device" className="mb-2 block text-sm font-bold text-[#c9ecda]">
-                Device / account note <span className="font-medium text-[#93bda6]">(optional)</span>
+                Device <span className="font-medium text-[#93bda6]">(optional)</span>
               </label>
-              <input
+              <select
                 id="order-device"
-                type="text"
                 value={deviceNote}
-                maxLength={80}
                 onChange={(event) => {
                   setDeviceNote(event.target.value);
                   setStatus("");
                 }}
-                placeholder="e.g. Android phone, Windows laptop"
-                className="min-h-11 w-full rounded-xl border border-neon/30 bg-dark/70 px-3.5 py-3 font-semibold text-[#eafff4] placeholder:text-[#93bda6]/70"
-              />
+                className="min-h-11 w-full cursor-pointer rounded-xl border border-neon/30 bg-dark/70 px-3.5 py-3 font-semibold text-[#eafff4] [color-scheme:dark]"
+              >
+                <option value="">Not specified</option>
+                <option value="Android">Android</option>
+                <option value="Mac">Mac</option>
+                <option value="iPhone">iPhone</option>
+                <option value="Windows">Windows</option>
+              </select>
             </div>
 
             <div className="mt-4">
