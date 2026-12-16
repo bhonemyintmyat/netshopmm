@@ -3,6 +3,7 @@
 import { Suspense, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { getProduct, isAvailable, products } from "@/data/products";
+import { siteConfig } from "@/config/site";
 import { buildOrderMessage, type PaymentMethod } from "@/lib/orderMessage";
 import { CopyIcon, MessengerIcon, TelegramIcon } from "./icons";
 
@@ -70,8 +71,8 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
     return buildOrderMessage({ productName: inquiryName });
   }, [available, deviceNote, otherName, pack, paymentMethod, product]);
 
-  const messengerUrl = process.env.NEXT_PUBLIC_MESSENGER_URL;
-  const telegramUrl = process.env.NEXT_PUBLIC_TELEGRAM_URL;
+  const messengerUrl = siteConfig.links.messenger;
+  const telegramUrl = siteConfig.links.telegram;
   const hasContactLinks = Boolean(messengerUrl || telegramUrl);
 
   function handleProductChange(value: string) {

@@ -83,18 +83,25 @@ Everything lives in `src/data/products.ts` — one object per product:
 
 ## Contact links
 
-Messenger / Telegram / Facebook buttons are driven by optional environment
-variables. Copy `.env.example` to `.env.local` and fill in the real URLs:
+Messenger / Telegram / Facebook buttons read their URLs from
+`src/config/site.ts`:
 
-```txt
-NEXT_PUBLIC_MESSENGER_URL=
-NEXT_PUBLIC_TELEGRAM_URL=
-NEXT_PUBLIC_FACEBOOK_URL=
+```ts
+export const siteConfig = {
+  name: "Contacts",
+  links: {
+    messenger: "https://www.facebook.com/share/...",
+    telegram: "https://t.me/...",
+    tiktok: "",
+  },
+};
 ```
 
-When a variable is empty, the matching button renders disabled with a "link will
-be added soon" tooltip. The order-message builder always works and copies the
-Burmese message to the clipboard so it can be pasted into any chat.
+When a link is left empty (`""`), the matching button renders disabled with a
+"link will be added soon" tooltip. The links are compiled into the page, so no
+dashboard environment variables are needed on the host — commit and redeploy.
+The order-message builder always works and copies the Burmese message to the
+clipboard so it can be pasted into any chat.
 
 ## Design notes
 
@@ -108,5 +115,5 @@ Burmese message to the clipboard so it can be pasted into any chat.
 ## Deploying
 
 Deploy the repository to Vercel (or any Next.js host). No build configuration is
-required beyond the included `next.config.ts`. Add the contact environment
-variables in the host dashboard before going live.
+required beyond the included `next.config.ts`. Contact links are bundled from
+`src/config/site.ts`, so no host environment variables are required.
