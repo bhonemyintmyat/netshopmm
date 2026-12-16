@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 import { FacebookIcon, MessengerIcon, TelegramIcon } from "./icons";
 
 type Contact = {
@@ -9,17 +10,17 @@ type Contact = {
 };
 
 export default function FooterCTA() {
-  const messenger = process.env.NEXT_PUBLIC_MESSENGER_URL;
-  const telegram = process.env.NEXT_PUBLIC_TELEGRAM_URL;
-  const facebook = process.env.NEXT_PUBLIC_FACEBOOK_URL;
+  const messenger = siteConfig.links.messenger;
+  const telegram = siteConfig.links.telegram;
+  const tiktok = siteConfig.links.tiktok;
 
   const contacts: Contact[] = [
     { label: "Messenger", href: messenger, Icon: MessengerIcon, primary: true },
     { label: "Telegram", href: telegram, Icon: TelegramIcon },
-    { label: "Facebook Page", href: facebook, Icon: FacebookIcon },
+    { label: "Facebook Page", href: tiktok, Icon: FacebookIcon },
   ];
 
-  const hasAnyLink = Boolean(messenger || telegram || facebook);
+  const hasAnyLink = Boolean(messenger || telegram || tiktok);
 
   return (
     <section id="contact" className="relative overflow-hidden bg-dark pt-16 pb-10 text-[#eafff4] md:pt-20">
