@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef, type PointerEvent } from "react";
 import { CheckIcon } from "./icons";
@@ -106,6 +107,19 @@ export default function Hero() {
             />
 
             <div className="relative">
+              <div className="group/logo mb-5 inline-flex items-center gap-2.5">
+                <Image
+                  src="/logo-mark.png"
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="h-9 w-9 rounded-lg object-cover"
+                />
+                <span className="text-[0.95rem] font-extrabold tracking-wide text-emerald opacity-0 transition-opacity duration-200 group-hover/logo:opacity-100">
+                  NetShop MM
+                </span>
+              </div>
+
               <h2 className="text-[1.6rem] font-extrabold leading-tight tracking-tight text-emerald sm:text-[1.85rem]">
                 {heroCard.title}
               </h2>
