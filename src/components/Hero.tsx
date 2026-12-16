@@ -1,10 +1,39 @@
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
+import { useRef, type PointerEvent } from "react";
 import { CheckIcon } from "./icons";
 
 const trustPoints = ["Clear price", "Fast delivery", "Warranty stated per product", "Setup help"];
 
+const heroCard = {
+  title: "Your trusted digital shop.",
+  intro:
+    "For gamers, students, and creators who want premium products at a fair price — with help in Burmese, before and after you buy.",
+  points: [
+    { title: "Clear prices, no surprises", detail: "Prices explained before you buy" },
+    { title: "Warranty explained upfront", detail: "Warranty terms shared before payment" },
+    { title: "Setup help included", detail: "We help you get started after delivery" },
+    { title: "Premium, but affordable", detail: "Premium products at a fair price" },
+  ],
+  popular: [
+    { label: "VPN Singapore", href: "/products/vpn-singapore" },
+    { label: "Muse AI Token", href: "/products/muse-ai-token" },
+  ],
+};
+
 export default function Hero() {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    const card = cardRef.current;
+    if (!card) return;
+
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
+    card.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
+  }
+
   return (
     <section className="hero-glow relative overflow-hidden">
       <div className="wrap relative grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-20">
@@ -52,20 +81,78 @@ export default function Hero() {
           </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[420px]">
+        <div className="relative mx-auto w-full max-w-[460px]">
           <div
             aria-hidden="true"
             className="absolute -inset-4 -z-10 rounded-[36px] bg-emerald/10 blur-2xl"
           />
-          <div className="relative aspect-[3/4] overflow-hidden rounded-[28px] bg-paper ring-1 ring-line shadow-[0_24px_60px_-24px_rgba(5,10,8,0.45)]">
-            <Image
-              src="/hero-shield.jpg"
-              alt="NetShop MM VPN package prices: 1 month 5,000 Ks, 3 months 13,000 Ks, 6 months 24,000 Ks, with Android, iPhone, Windows, and Mac support"
-              fill
-              priority
-              sizes="(min-width: 1024px) 420px, 100vw"
-              className="object-cover"
+
+          <div
+            ref={cardRef}
+            onPointerMove={handlePointerMove}
+            className="group/card relative overflow-hidden rounded-[28px] p-6 shadow-[0_24px_60px_-24px_rgba(5,10,8,0.45)] ring-1 ring-line sm:p-7"
+            style={{
+              background:
+                "radial-gradient(120% 90% at 8% 0%, #ffffff 0%, rgba(255,255,255,0) 55%), linear-gradient(160deg, #faf9f4 0%, #f6f4ea 55%, #f0eee1 100%)",
+            }}
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
+              style={{
+                background:
+                  "radial-gradient(240px 240px at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(0,168,107,0.13), transparent 70%)",
+              }}
             />
+
+            <div className="relative">
+              <h2 className="text-[1.6rem] font-extrabold leading-tight tracking-tight text-emerald sm:text-[1.85rem]">
+                {heroCard.title}
+              </h2>
+              <p className="mt-2 text-[0.93rem] leading-relaxed text-muted">{heroCard.intro}</p>
+
+              <ul className="mt-5 space-y-1 border-t border-emerald/15 pt-4">
+                {heroCard.points.map((point) => (
+                  <li
+                    key={point.title}
+                    className="group flex items-start gap-3 rounded-xl px-1.5 py-1.5 transition-colors duration-200 hover:bg-emerald/[0.05]"
+                  >
+                    <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-emerald text-paper transition-transform duration-200 group-hover:scale-105">
+                      <CheckIcon width={15} height={15} />
+                    </span>
+                    <div>
+                      <p className="text-[0.95rem] font-extrabold leading-snug text-emerald">
+                        {point.title}
+                      </p>
+                      <p className="text-[0.8rem] leading-snug text-muted">{point.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-5 rounded-xl border border-emerald/20 bg-[linear-gradient(120deg,#f4f8f0,#edf3e5)] px-4 py-3">
+                <p className="text-[0.62rem] font-extrabold tracking-[0.16em] text-emerald/70">
+                  POPULAR RIGHT NOW
+                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.95rem] font-extrabold text-emerald">
+                  {heroCard.popular.map((item, index) => (
+                    <span key={item.href} className="inline-flex items-center gap-2">
+                      {index > 0 ? (
+                        <span aria-hidden="true" className="text-emerald/40">
+                          •
+                        </span>
+                      ) : null}
+                      <Link
+                        href={item.href}
+                        className="rounded transition-colors hover:text-emerald-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald"
+                      >
+                        {item.label}
+                      </Link>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
