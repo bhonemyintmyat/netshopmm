@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import FAQ from "@/components/FAQ";
 import { ArrowRightIcon, ChatIcon } from "@/components/icons";
+import T from "@/i18n/T";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -22,15 +23,16 @@ export default function FAQPage() {
                 <ChatIcon width={22} height={22} />
               </span>
               <div>
-                <h2 className="text-[1.25rem] font-extrabold">Still have a question?</h2>
+                <h2 className="text-[1.25rem] font-extrabold">
+                  <T k="k176" />
+                </h2>
                 <p className="mt-1 max-w-lg text-sm text-[#a9cbb8]">
-                  Ask before you buy. Tell us your device and what you need — we will explain the right
-                  package, price and warranty first.
+                  <T k="k177" />
                 </p>
               </div>
             </div>
             <Link href="/#order" className="btn btn-order shrink-0">
-              Build your message
+              <T k="k178" />
               <ArrowRightIcon width={17} height={17} />
             </Link>
           </div>

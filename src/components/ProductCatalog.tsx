@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useState } from "react";
 import ProductCard from "./ProductCard";
 import { categories, products, type ProductCategory } from "@/data/products";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 type Filter = ProductCategory | "All";
 
 export default function ProductCatalog() {
+  const { t } = useLanguage();
   const [filter, setFilter] = useState<Filter>("All");
 
   const visible = filter === "All" ? products : products.filter((product) => product.category === filter);
@@ -15,7 +17,7 @@ export default function ProductCatalog() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter products by category">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("k103")}>
         {categories.map((category) => {
           const active = filter === category;
           return (
@@ -30,12 +32,12 @@ export default function ProductCatalog() {
                   : "border-line bg-transparent text-muted hover:border-emerald hover:text-emerald"
               }`}
             >
-              {category}
+              {category === "All" ? t("k104") : category}
             </button>
           );
         })}
         <p className="ml-auto hidden text-sm font-semibold text-muted sm:block" role="status">
-          {visible.length} {visible.length === 1 ? "product" : "products"}
+          {visible.length} {t(visible.length === 1 ? "k105" : "k106")}
         </p>
       </div>
 
@@ -51,15 +53,13 @@ export default function ProductCatalog() {
         </div>
       ) : (
         <div className="mt-7 rounded-card border border-dashed border-line bg-ivory-soft/60 p-10 text-center">
-          <p className="text-lg font-bold text-ink">Nothing in this category yet.</p>
-          <p className="mt-2 text-sm text-muted">
-            Tell us what you need and we will let you know when it lands.
-          </p>
+          <p className="text-lg font-bold text-ink">{t("k107")}</p>
+          <p className="mt-2 text-sm text-muted">{t("k108")}</p>
           <Link
             href="/#order"
             className="mt-5 inline-flex min-h-11 items-center rounded-full bg-emerald px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-deep"
           >
-            Ask NetShop MM
+            {t("k109")}
           </Link>
         </div>
       )}

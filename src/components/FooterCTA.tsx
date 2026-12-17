@@ -1,15 +1,21 @@
+"use client";
+
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import type { DictKey } from "@/i18n/dictionary";
 import { FacebookIcon, MessengerIcon, TelegramIcon } from "./icons";
 
 type Contact = {
   label: string;
+  labelKey?: DictKey;
   href?: string;
   Icon: typeof MessengerIcon;
   primary?: boolean;
 };
 
 export default function FooterCTA() {
+  const { t } = useLanguage();
   const messenger = siteConfig.links.messenger;
   const telegram = siteConfig.links.telegram;
   const tiktok = siteConfig.links.tiktok;
@@ -17,7 +23,7 @@ export default function FooterCTA() {
   const contacts: Contact[] = [
     { label: "Messenger", href: messenger, Icon: MessengerIcon, primary: true },
     { label: "Telegram", href: telegram, Icon: TelegramIcon },
-    { label: "Facebook Page", href: tiktok, Icon: FacebookIcon },
+    { label: "Facebook Page", labelKey: "k168", href: tiktok, Icon: FacebookIcon },
   ];
 
   const hasAnyLink = Boolean(messenger || telegram || tiktok);
@@ -30,19 +36,15 @@ export default function FooterCTA() {
       />
 
       <div className="wrap relative text-center">
-        <h2 lang="my" className="mx-auto max-w-3xl text-[clamp(1.6rem,4vw,2.5rem)] font-extrabold">
-          ဘာပဲလိုလို လိုချင်တာ
-          <br />
-          အကုန် ဒီဆိုင်မှာရပြီနော် 🫵
+        <h2 className="mx-auto max-w-3xl whitespace-pre-line text-[clamp(1.6rem,4vw,2.5rem)] font-extrabold">
+          {t("k170")}
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-[#a9cbb8]">
-          Message us on Messenger or Telegram. We explain price, warranty and setup before you decide —
-          no pressure.
-        </p>
+        <p className="mx-auto mt-3 max-w-xl text-[#a9cbb8]">{t("k171")}</p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          {contacts.map(({ label, href, Icon, primary }) =>
-            href ? (
+          {contacts.map(({ label, labelKey, href, Icon, primary }) => {
+            const text = labelKey ? t(labelKey) : label;
+            return href ? (
               <a
                 key={label}
                 href={href}
@@ -51,34 +53,31 @@ export default function FooterCTA() {
                 className={`btn ${primary ? "btn-order" : "btn-soft"}`}
               >
                 <Icon width={19} height={19} />
-                {label}
+                {text}
               </a>
             ) : (
               <button
                 key={label}
                 type="button"
                 disabled
-                title={`${label} link will be added soon`}
+                title={t("k167").replace("{label}", text)}
                 className="btn btn-disabled"
               >
                 <Icon width={19} height={19} />
-                {label}
+                {text}
               </button>
-            ),
-          )}
+            );
+          })}
         </div>
 
         {!hasAnyLink ? (
-          <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-[#93bda6]">
-            Contact links are being connected. Until then, build your order message and paste it into
-            chat.
-          </p>
+          <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-[#93bda6]">{t("k172")}</p>
         ) : null}
 
         <p className="mt-5 text-sm text-[#93bda6]">
-          Prefer to prepare first?{" "}
+          {t("k173")}{" "}
           <Link href="/#order" className="font-bold text-neon hover:underline">
-            Build your order message
+            {t("k143")}
           </Link>
         </p>
       </div>
@@ -92,22 +91,24 @@ export default function FooterCTA() {
             NETSHOP MM
           </Link>
 
-          <nav className="flex flex-wrap gap-x-6 gap-y-1" aria-label="Footer menu">
+          <nav className="flex flex-wrap gap-x-6 gap-y-1" aria-label={t("k174")}>
             <Link href="/products" className="inline-flex min-h-11 items-center hover:text-neon">
-              Products
+              {t("k85")}
             </Link>
             <Link href="/#why" className="inline-flex min-h-11 items-center hover:text-neon">
-              Why Us
+              {t("k86")}
             </Link>
             <Link href="/#how" className="inline-flex min-h-11 items-center hover:text-neon">
-              How to Order
+              {t("k87")}
             </Link>
             <Link href="/faq" className="inline-flex min-h-11 items-center hover:text-neon">
-              FAQ
+              {t("k88")}
             </Link>
           </nav>
 
-          <p>© {new Date().getFullYear()} NetShop MM · Singapore VPN &amp; Digital Products</p>
+          <p>
+            © {new Date().getFullYear()} NetShop MM · {t("k175")}
+          </p>
         </div>
       </footer>
     </section>

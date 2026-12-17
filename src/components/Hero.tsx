@@ -4,18 +4,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, type PointerEvent } from "react";
 import { CheckIcon } from "./icons";
+import type { DictKey } from "@/i18n/dictionary";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
-const trustPoints = ["Clear price", "Fast delivery", "Warranty stated per product", "Setup help"];
+const trustPointKeys: DictKey[] = ["k3", "k4", "k5", "k6"];
 
-const heroCard = {
-  title: "Your trusted digital shop.",
-  intro:
-    "For gamers, students, and creators who want premium products at a fair price — with help in Burmese, before and after you buy.",
+const heroCard: {
+  titleKey: DictKey;
+  introKey: DictKey;
+  points: Array<{ titleKey: DictKey; detailKey: DictKey }>;
+  popular: Array<{ label: string; href: string }>;
+} = {
+  titleKey: "k7",
+  introKey: "k8",
   points: [
-    { title: "Clear prices, no surprises", detail: "Prices explained before you buy" },
-    { title: "Warranty explained upfront", detail: "Warranty terms shared before payment" },
-    { title: "Setup help included", detail: "We help you get started after delivery" },
-    { title: "Premium, but affordable", detail: "Premium products at a fair price" },
+    { titleKey: "k9", detailKey: "k10" },
+    { titleKey: "k11", detailKey: "k12" },
+    { titleKey: "k13", detailKey: "k14" },
+    { titleKey: "k15", detailKey: "k16" },
   ],
   popular: [
     { label: "VPN Singapore", href: "/products/vpn-singapore" },
@@ -24,7 +30,10 @@ const heroCard = {
 };
 
 export default function Hero() {
+  const { t, lang } = useLanguage();
   const cardRef = useRef<HTMLDivElement>(null);
+
+  const headlineLines = t("k1").split(/,\s*|၊\s*/);
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     const card = cardRef.current;
@@ -37,52 +46,60 @@ export default function Hero() {
 
   return (
     <section className="hero-glow relative overflow-hidden">
-      <div className="wrap relative grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-20">
-        <div>
+      <div className="wrap relative grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-20">
+        <div className="min-w-0">
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-sm font-semibold text-muted">
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-bright shadow-[0_0_0_4px_rgba(0,168,107,0.16)]" />
-            Trusted Digital Shop
+            {t("k0")}
           </p>
 
-          <h1 className="mt-5 text-[clamp(2.1rem,5.2vw,3.5rem)] font-extrabold leading-[1.15] tracking-tight">
-            Digital products,
-            <br />
-            <span className="relative inline-block text-emerald">
-              <span className="relative z-10">clear price,</span>
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-1 z-0 h-2.5 rounded-sm bg-neon/50"
-              />
-            </span>
-            <br />
-            trusted delivery.
+          <h1
+            className={`mt-5 font-extrabold tracking-tight ${
+              lang === "my"
+                ? "text-[clamp(1.85rem,4.4vw,3rem)] leading-[1.5]"
+                : "text-[clamp(2.1rem,5.2vw,3.5rem)] leading-[1.15]"
+            }`}
+          >
+            {headlineLines.map((line, index) => (
+              <span key={line}>
+                {index > 0 ? <br /> : null}
+                {index === 1 ? (
+                  <span className="relative inline-block text-emerald">
+                    <span className="relative z-10">{line}</span>
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-1 z-0 h-2.5 rounded-sm bg-neon/50"
+                    />
+                  </span>
+                ) : (
+                  line
+                )}
+              </span>
+            ))}
           </h1>
 
-          <p className="mt-5 max-w-[34rem] text-[1.05rem] text-muted">
-            VPN, Muse AI Token, creator tools, music, and study subscriptions for Myanmar users — with
-            <strong className="font-semibold text-ink"> clear warranty</strong> and fast Messenger support.
-          </p>
+          <p className="mt-5 max-w-[34rem] text-[1.05rem] text-muted">{t("k2")}</p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link href="/#order" className="btn btn-order">
-              Message to Order
+              {t("k90")}
             </Link>
             <Link href="/#products" className="btn btn-ghost">
-              View Products
+              {t("k100")}
             </Link>
           </div>
 
           <ul className="mt-7 grid grid-cols-1 gap-x-6 gap-y-2.5 text-[0.93rem] font-semibold text-muted sm:grid-cols-2">
-            {trustPoints.map((point) => (
-              <li key={point} className="flex items-start gap-2.5">
+            {trustPointKeys.map((key) => (
+              <li key={key} className="flex items-start gap-2.5">
                 <CheckIcon width={17} height={17} className="mt-1 shrink-0 text-emerald" />
-                {point}
+                {t(key)}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[460px]">
+        <div className="relative mx-auto w-full min-w-0 max-w-[460px]">
           <div
             aria-hidden="true"
             className="absolute -inset-4 -z-10 rounded-[36px] bg-emerald/10 blur-2xl"
@@ -121,14 +138,14 @@ export default function Hero() {
               </div>
 
               <h2 className="text-[1.6rem] font-extrabold leading-tight tracking-tight text-emerald sm:text-[1.85rem]">
-                {heroCard.title}
+                {t(heroCard.titleKey)}
               </h2>
-              <p className="mt-2 text-[0.93rem] leading-relaxed text-muted">{heroCard.intro}</p>
+              <p className="mt-2 text-[0.93rem] leading-relaxed text-muted">{t(heroCard.introKey)}</p>
 
               <ul className="mt-5 space-y-1 border-t border-emerald/15 pt-4">
                 {heroCard.points.map((point) => (
                   <li
-                    key={point.title}
+                    key={point.titleKey}
                     className="group flex items-start gap-3 rounded-xl px-1.5 py-1.5 transition-colors duration-200 hover:bg-emerald/[0.05]"
                   >
                     <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-emerald text-paper transition-transform duration-200 group-hover:scale-105">
@@ -136,9 +153,9 @@ export default function Hero() {
                     </span>
                     <div>
                       <p className="text-[0.95rem] font-extrabold leading-snug text-emerald">
-                        {point.title}
+                        {t(point.titleKey)}
                       </p>
-                      <p className="text-[0.8rem] leading-snug text-muted">{point.detail}</p>
+                      <p className="text-[0.8rem] leading-snug text-muted">{t(point.detailKey)}</p>
                     </div>
                   </li>
                 ))}
@@ -146,7 +163,7 @@ export default function Hero() {
 
               <div className="mt-5 rounded-xl border border-emerald/20 bg-[linear-gradient(120deg,#f4f8f0,#edf3e5)] px-4 py-3">
                 <p className="text-[0.62rem] font-extrabold tracking-[0.16em] text-emerald/70">
-                  POPULAR RIGHT NOW
+                  {t("k17")}
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.95rem] font-extrabold text-emerald">
                   {heroCard.popular.map((item, index) => (

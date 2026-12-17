@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useState } from "react";
 import PackageToggle from "./PackageToggle";
 import { ArrowRightIcon, BoltIcon, ShieldCheckIcon } from "./icons";
+import { usePackageText, useProductText } from "./ProductCopy";
 import { formatPrice } from "@/lib/formatPrice";
 import { isAvailable, type Product, type ProductCategory } from "@/data/products";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const categoryVisual: Record<ProductCategory, { initials: string; gradient: string }> = {
   VPN: { initials: "V", gradient: "bg-[linear-gradient(145deg,#0a7a54,#04382a)]" },
@@ -22,6 +24,8 @@ type ProductCardProps = {
 };
 
 export default function ProductCard({ product, featured = false }: ProductCardProps) {
+  const { t } = useLanguage();
+  const copy = useProductText(product);
   const available = isAvailable(product);
   const defaultIndex = Math.max(
     0,
@@ -29,6 +33,7 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
   );
   const [selected, setSelected] = useState(defaultIndex);
   const pack = product.packages[selected];
+  const packText = usePackageText(pack ?? { label: "", duration: "", priceKs: 0 });
   const visual = categoryVisual[product.category];
 
   return (
@@ -73,13 +78,11 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
               : "border border-line bg-ivory-soft text-[#6b5d2f]"
           }`}
         >
-          {available ? "Available" : "Coming soon"}
+          {available ? t("k29") : t("k39")}
         </span>
       </div>
 
-      <p className={`text-sm ${featured ? "text-[#a9cbb8]" : "text-muted"}`}>
-        {product.shortDescription}
-      </p>
+      <p className={`text-sm ${featured ? "text-[#a9cbb8]" : "text-muted"}`}>{copy.description}</p>
 
       {available && pack ? (
         <>
@@ -96,15 +99,15 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
               {formatPrice(pack.priceKs)}
             </span>
             <span className={`text-sm font-semibold ${featured ? "text-[#93bda6]" : "text-muted"}`}>
-              {pack.duration}
+              {packText.duration}
             </span>
-            {pack.note ? (
+            {packText.note ? (
               <span
                 className={`rounded-full px-2.5 py-1 text-[0.72rem] font-extrabold ${
                   featured ? "bg-orange/15 text-[#ffb27a]" : "bg-orange/10 text-[#92400e]"
                 }`}
               >
-                {pack.note}
+                {packText.note}
               </span>
             ) : null}
           </div>
@@ -113,22 +116,22 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
 
       <dl className={`grid gap-1.5 text-sm ${featured ? "text-[#a9cbb8]" : "text-muted"}`}>
         <div className="flex items-start gap-2">
-          <dt className="sr-only">Warranty</dt>
+          <dt className="sr-only">{t("k52")}</dt>
           <ShieldCheckIcon
             width={16}
             height={16}
             className={`mt-1 shrink-0 ${featured ? "text-neon" : "text-emerald"}`}
           />
-          <dd>{product.warranty}</dd>
+          <dd>{copy.warranty}</dd>
         </div>
         <div className="flex items-start gap-2">
-          <dt className="sr-only">Delivery</dt>
+          <dt className="sr-only">{t("k110")}</dt>
           <BoltIcon
             width={16}
             height={16}
             className={`mt-1 shrink-0 ${featured ? "text-neon" : "text-emerald"}`}
           />
-          <dd>{product.delivery}</dd>
+          <dd>{copy.delivery}</dd>
         </div>
       </dl>
 
@@ -137,7 +140,7 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
           href={`/?product=${product.slug}&package=${selected}#order`}
           className={`btn mt-1 w-full ${featured ? "bg-neon text-dark hover:bg-neon/90" : "btn-dark"}`}
         >
-          Order this package
+          {t("k34")}
           <ArrowRightIcon width={17} height={17} />
         </Link>
       ) : (
@@ -146,14 +149,14 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
             href={`/?product=${product.slug}#order`}
             className="inline-flex min-h-11 items-center gap-1.5 py-2 text-sm font-bold text-emerald hover:underline"
           >
-            Ask about availability
+            {t("k111")}
             <ArrowRightIcon width={16} height={16} />
           </Link>
           <Link
             href={`/products/${product.slug}`}
             className="inline-flex min-h-11 items-center py-2 text-sm font-semibold text-muted hover:text-emerald hover:underline"
           >
-            Details
+            {t("k112")}
           </Link>
         </div>
       )}

@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Myanmar, Plus_Jakarta_Sans } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import FooterCTA from "@/components/FooterCTA";
+import { LanguageProvider } from "@/i18n/LanguageProvider";
+import T from "@/i18n/T";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -57,15 +59,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${jakarta.variable} ${myanmar.variable}`}>
       <body>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:rounded-full focus:bg-dark focus:px-5 focus:py-3 focus:font-bold focus:text-neon"
-        >
-          Skip to content
-        </a>
-        <Navbar />
-        <main id="main-content">{children}</main>
-        <FooterCTA />
+        <LanguageProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[999] focus:rounded-full focus:bg-dark focus:px-5 focus:py-3 focus:font-bold focus:text-neon"
+          >
+            <T k="k99" />
+          </a>
+          <Navbar />
+          <main id="main-content">{children}</main>
+          <FooterCTA />
+        </LanguageProvider>
       </body>
     </html>
   );

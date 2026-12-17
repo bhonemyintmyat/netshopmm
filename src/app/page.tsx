@@ -8,6 +8,7 @@ import HowToOrder from "@/components/HowToOrder";
 import OrderMessageBuilderSection from "@/components/OrderMessageBuilder";
 import FAQ from "@/components/FAQ";
 import { ArrowRightIcon } from "@/components/icons";
+import T from "@/i18n/T";
 
 export default function HomePage() {
   return (
@@ -19,15 +20,15 @@ export default function HomePage() {
         <div className="wrap">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <SectionHeading
-              eyebrow="PRODUCTS"
-              title="Pick what you need"
-              description="Clear prices in Kyat, duration and warranty on every card. Packages update instantly — no need to ask for a quote."
+              eyebrow={<T k="k25" />}
+              title={<T k="k26" />}
+              description={<T k="k27" />}
             />
             <Link
               href="/products"
               className="inline-flex min-h-11 shrink-0 items-center gap-1.5 self-start text-sm font-bold text-emerald hover:underline md:self-auto md:pb-2"
             >
-              See all products
+              <T k="k28" />
               <ArrowRightIcon width={16} height={16} />
             </Link>
           </div>

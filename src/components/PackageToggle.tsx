@@ -1,6 +1,8 @@
 "use client";
 
 import type { ProductPackage } from "@/data/products";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import { packageCopyKeys } from "@/i18n/productCopy";
 
 type PackageToggleProps = {
   packages: ProductPackage[];
@@ -17,12 +19,14 @@ export default function PackageToggle({
   tone = "light",
   idPrefix,
 }: PackageToggleProps) {
+  const { t } = useLanguage();
   const dark = tone === "dark";
 
   return (
-    <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a package">
+    <div className="flex flex-wrap gap-2" role="group" aria-label={t("k125")}>
       {packages.map((item, index) => {
         const selected = index === value;
+        const keys = packageCopyKeys[item.label];
         return (
           <button
             key={`${idPrefix}-${item.label}`}
@@ -39,7 +43,7 @@ export default function PackageToggle({
                   : "border-line bg-ivory text-muted hover:border-emerald/50 hover:text-emerald"
             }`}
           >
-            {item.label}
+            {keys ? t(keys.label) : item.label}
           </button>
         );
       })}

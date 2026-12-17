@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type SectionHeadingProps = {
-  eyebrow: string;
+  eyebrow: ReactNode;
   title: ReactNode;
   description?: ReactNode;
   tone?: "light" | "dark";

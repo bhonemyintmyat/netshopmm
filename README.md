@@ -42,17 +42,42 @@ src/
   components/
     Navbar, Hero, TrustStrip, ProductCatalog, ProductCard, PackageToggle,
     WhyNetShop, HowToOrder, OrderMessageBuilder, ProductDetailPanel, FAQ,
-    FooterCTA, SectionHeading, icons
+    FooterCTA, SectionHeading, ProductCopy, ProductBreadcrumb, icons
+  i18n/
+    dictionary.ts           English + Burmese dictionary (supplied keys + UI additions)
+    LanguageProvider.tsx    language state, localStorage persistence, `useLanguage()`
+    LanguageToggle.tsx      EN / မြန်မာ switch shown in the navbar
+    T.tsx                   client translator for server components
+    productCopy.ts          product/package → dictionary key mapping
   data/products.ts          products, packages, prices, warranty, delivery
   lib/formatPrice.ts        Kyat formatting
   lib/orderMessage.ts       Burmese order-message builder
 public/
-  hero-shield.jpg           hero artwork
+  hero-shield.jpg           unused hero artwork
   logo-mark.png             cropped brand mark (navbar + favicon)
   logo.jpg                  original logo source image
 ```
 
 All product pages are statically generated with `generateStaticParams`.
+
+## Languages (EN / မြန်မာ)
+
+The navbar has an `EN | မြန်မာ` toggle. The choice is saved in
+`localStorage` (`netshop-mm-lang`) and applied across every page without a
+reload; the generated order message is always Burmese so it can be sent to the
+shop as-is.
+
+- Text lives in `src/i18n/dictionary.ts` under `en` and `my`. Keys `k0`–`k84`
+  are the supplied translation dictionary; `k85`+ are additional UI strings
+  (form labels, buttons, metadata-adjacent copy).
+- `useLanguage()` exposes `lang`, `setLang` and `t(key)` to client components.
+- Server components use `<T k="k…" />` for translated text, and
+  `<ProductField>` / `<ProductStatusBadge>` for localized product copy.
+- Product names stay in English; descriptions, warranty, delivery, package
+  labels, durations and badges are mapped in `src/i18n/productCopy.ts`.
+- When adding a new string, add the key to **both** `en` and `my` in
+  `dictionary.ts`; TypeScript will flag a missing key in the `my` object.
+- Page metadata (browser title and description tags) remains English.
 
 ## Editing products and prices
 

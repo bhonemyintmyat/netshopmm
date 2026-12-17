@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { getProduct, isAvailable, products } from "@/data/products";
 import { siteConfig } from "@/config/site";
 import { buildOrderMessage, type PaymentMethod } from "@/lib/orderMessage";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import { localizePackage } from "./ProductCopy";
 import { CopyIcon, MessengerIcon, TelegramIcon } from "./icons";
 
 const availableProducts = products.filter(isAvailable);
@@ -44,6 +46,7 @@ type OrderMessageBuilderProps = {
 };
 
 function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBuilderProps) {
+  const { t } = useLanguage();
   const initial = resolveInitial(initialProduct, initialPackage);
   const [slug, setSlug] = useState(initial.slug);
   const [packageIndex, setPackageIndex] = useState(initial.packageIndex);
@@ -58,9 +61,10 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
 
   const message = useMemo(() => {
     if (available && product && pack) {
+      const packText = localizePackage(pack, t);
       return buildOrderMessage({
         productName: product.name,
-        packageLabel: pack.label,
+        packageLabel: packText.label,
         priceKs: pack.priceKs,
         deviceNote,
         paymentMethod,
@@ -69,7 +73,7 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
 
     const inquiryName = product?.name ?? (otherName.trim() || "တခြား digital product");
     return buildOrderMessage({ productName: inquiryName });
-  }, [available, deviceNote, otherName, pack, paymentMethod, product]);
+  }, [available, deviceNote, otherName, pack, paymentMethod, product, t]);
 
   const messengerUrl = siteConfig.links.messenger;
   const telegramUrl = siteConfig.links.telegram;
@@ -86,7 +90,7 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(message);
-      setStatus("Copied — paste it in Messenger or Telegram.");
+      setStatus(t("k163"));
       return;
     } catch {
       // Older browsers / non-secure contexts fall back to execCommand.
@@ -102,9 +106,9 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
 
     try {
       const copied = document.execCommand("copy");
-      setStatus(copied ? "Copied — paste it in Messenger or Telegram." : "Select the message and copy it manually.");
+      setStatus(copied ? t("k163") : t("k164"));
     } catch {
-      setStatus("Select the message and copy it manually.");
+      setStatus(t("k164"));
     } finally {
       document.body.removeChild(area);
     }
@@ -114,21 +118,16 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
     <div className="grid gap-8 rounded-[28px] border border-neon/20 bg-[radial-gradient(520px_320px_at_100%_0%,rgba(163,230,53,0.15),transparent_65%),linear-gradient(150deg,#0a1712,#050a08)] p-6 text-[#eafff4] shadow-neon sm:p-8 lg:grid-cols-2 lg:gap-10 lg:p-11">
       <div>
         <p className="mb-2 inline-block rounded-full bg-neon/12 px-3 py-1 text-[0.78rem] font-extrabold tracking-[0.12em] text-neon">
-          ORDER MESSAGE
+          {t("k144")}
         </p>
-        <h2 className="text-[clamp(1.55rem,3.2vw,2.1rem)] font-extrabold">
-          Pick it, copy it,
-          <br />
-          send it.
+        <h2 className="whitespace-pre-line text-[clamp(1.55rem,3.2vw,2.1rem)] font-extrabold">
+          {t("k145")}
         </h2>
-        <p className="mt-2.5 max-w-md text-[0.99rem] text-[#a9cbb8]">
-          Choose a product and package — we write the message for you. Paste it into Messenger or
-          Telegram to start the order.
-        </p>
+        <p className="mt-2.5 max-w-md text-[0.99rem] text-[#a9cbb8]">{t("k146")}</p>
 
         <div className="mt-5">
           <label htmlFor="order-product" className="mb-2 block text-sm font-bold text-[#c9ecda]">
-            Product
+            {t("k147")}
           </label>
           <select
             id="order-product"
@@ -136,28 +135,28 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
             onChange={(event) => handleProductChange(event.target.value)}
             className="min-h-11 w-full cursor-pointer rounded-xl border border-neon/30 bg-dark/70 px-3.5 py-3 font-semibold text-[#eafff4] [color-scheme:dark]"
           >
-            <optgroup label="Available now">
+            <optgroup label={t("k148")}>
               {availableProducts.map((item) => (
                 <option key={item.slug} value={item.slug}>
                   {item.name}
                 </option>
               ))}
             </optgroup>
-            <optgroup label="Coming soon — ask first">
+            <optgroup label={t("k149")}>
               {comingSoonProducts.map((item) => (
                 <option key={item.slug} value={item.slug}>
                   {item.name}
                 </option>
               ))}
             </optgroup>
-            <option value={otherValue}>Other product / question</option>
+            <option value={otherValue}>{t("k150")}</option>
           </select>
         </div>
 
         {slug === otherValue ? (
           <div className="mt-4">
             <label htmlFor="order-other" className="mb-2 block text-sm font-bold text-[#c9ecda]">
-              What do you want to ask about?
+              {t("k151")}
             </label>
             <input
               id="order-other"
@@ -168,7 +167,7 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
                 setOtherName(event.target.value);
                 setStatus("");
               }}
-              placeholder="e.g. Netflix, ChatGPT Plus…"
+              placeholder={t("k152")}
               className="min-h-11 w-full rounded-xl border border-neon/30 bg-dark/70 px-3.5 py-3 font-semibold text-[#eafff4] placeholder:text-[#93bda6]/70"
             />
           </div>
@@ -178,7 +177,7 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
           <>
             <div className="mt-4">
               <label htmlFor="order-package" className="mb-2 block text-sm font-bold text-[#c9ecda]">
-                Package
+                {t("k153")}
               </label>
               <select
                 id="order-package"
@@ -189,17 +188,20 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
                 }}
                 className="min-h-11 w-full cursor-pointer rounded-xl border border-neon/30 bg-dark/70 px-3.5 py-3 font-semibold text-[#eafff4] [color-scheme:dark]"
               >
-                {product.packages.map((item, index) => (
-                  <option key={item.label} value={index}>
-                    {item.label} — {item.duration} — {item.priceKs.toLocaleString("en-US")} Ks
-                  </option>
-                ))}
+                {product.packages.map((item, index) => {
+                  const packText = localizePackage(item, t);
+                  return (
+                    <option key={item.label} value={index}>
+                      {packText.label} — {packText.duration} — {item.priceKs.toLocaleString("en-US")} Ks
+                    </option>
+                  );
+                })}
               </select>
             </div>
 
             <div className="mt-4">
               <label htmlFor="order-device" className="mb-2 block text-sm font-bold text-[#c9ecda]">
-                Device <span className="font-medium text-[#93bda6]">(optional)</span>
+                {t("k154")} <span className="font-medium text-[#93bda6]">{t("k155")}</span>
               </label>
               <select
                 id="order-device"
@@ -210,7 +212,7 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
                 }}
                 className="min-h-11 w-full cursor-pointer rounded-xl border border-neon/30 bg-dark/70 px-3.5 py-3 font-semibold text-[#eafff4] [color-scheme:dark]"
               >
-                <option value="">Not specified</option>
+                <option value="">{t("k156")}</option>
                 <option value="Android">Android</option>
                 <option value="Mac">Mac</option>
                 <option value="iPhone">iPhone</option>
@@ -220,7 +222,7 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
 
             <div className="mt-4">
               <label htmlFor="order-payment" className="mb-2 block text-sm font-bold text-[#c9ecda]">
-                Payment method
+                {t("k157")}
               </label>
               <select
                 id="order-payment"
@@ -233,7 +235,7 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
               >
                 {paymentMethods.map((method) => (
                   <option key={method} value={method}>
-                    {method}
+                    {method === "Ask in chat" ? t("k158") : method}
                   </option>
                 ))}
               </select>
@@ -241,17 +243,16 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
           </>
         ) : (
           <p className="mt-4 rounded-xl border border-neon/20 bg-neon/5 p-3.5 text-sm text-[#a9cbb8]">
-            This item is not on sale yet. Send the question and we will reply when supply, price and
-            warranty are confirmed.
+            {t("k159")}
           </p>
         )}
       </div>
 
       <div className="flex flex-col">
-        <h3 className="sr-only">Order message preview</h3>
+        <h3 className="sr-only">{t("k160")}</h3>
         <div
           lang="my"
-          aria-label="Generated order message"
+          aria-label={t("k161")}
           className="min-h-44 flex-1 rounded-2xl border border-neon/30 bg-dark/65 p-5 text-[0.97rem] leading-relaxed break-words whitespace-pre-wrap"
         >
           {message}
@@ -260,7 +261,7 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
         <div className="mt-4 flex flex-wrap items-center gap-2.5">
           <button type="button" onClick={handleCopy} className="btn btn-order">
             <CopyIcon width={18} height={18} />
-            Copy message
+            {t("k162")}
           </button>
 
           {messengerUrl ? (
@@ -274,7 +275,12 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
               Messenger
             </a>
           ) : (
-            <button type="button" className="btn btn-disabled" disabled title="Messenger link will be added soon">
+            <button
+              type="button"
+              className="btn btn-disabled"
+              disabled
+              title={t("k167").replace("{label}", "Messenger")}
+            >
               <MessengerIcon width={18} height={18} />
               Messenger
             </button>
@@ -286,7 +292,12 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
               Telegram
             </a>
           ) : (
-            <button type="button" className="btn btn-disabled" disabled title="Telegram link will be added soon">
+            <button
+              type="button"
+              className="btn btn-disabled"
+              disabled
+              title={t("k167").replace("{label}", "Telegram")}
+            >
               <TelegramIcon width={18} height={18} />
               Telegram
             </button>
@@ -298,9 +309,7 @@ function OrderMessageBuilder({ initialProduct, initialPackage }: OrderMessageBui
         </p>
 
         <p className="mt-2 text-xs leading-relaxed text-[#93bda6]">
-          {hasContactLinks
-            ? "Payment and warranty are confirmed in chat before any transfer."
-            : "Chat links are being set up — copy the message for now. Payment and warranty are always confirmed in chat first."}
+          {hasContactLinks ? t("k165") : t("k166")}
         </p>
       </div>
     </div>
