@@ -1,6 +1,6 @@
 import { formatPrice } from "./formatPrice";
 
-export type PaymentMethod = "KPay" | "WavePay" | "Ask in chat";
+export type PaymentMethod = "KPay" | "AyaPay" | "Ask in chat";
 
 export type OrderMessageInput = {
   productName: string;

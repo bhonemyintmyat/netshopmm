@@ -13,7 +13,7 @@ const availableProducts = products.filter(isAvailable);
 const comingSoonProducts = products.filter((product) => product.status === "coming-soon");
 const otherValue = "other";
 
-const paymentMethods: PaymentMethod[] = ["KPay", "WavePay", "Ask in chat"];
+const paymentMethods: PaymentMethod[] = ["KPay", "AyaPay", "Ask in chat"];
 
 function resolveInitial(productSlug?: string, packageParam?: string) {
   const product = productSlug ? getProduct(productSlug) : availableProducts[0];

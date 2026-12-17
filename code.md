@@ -272,7 +272,7 @@ Dark background, neon accent.
 Items:
 - Singapore low-ping VPN
 - Instant Muse AI Token top-up
-- KPay / WavePay
+- KPay / AyaPay
 - Messenger support
 
 ### 4. Product Catalog — Ivory White
@@ -304,7 +304,7 @@ Cards:
 Steps:
 1. Choose a product
 2. Message NetShop MM on Messenger or Telegram
-3. Pay with KPay or WavePay
+3. Pay with KPay or AyaPay
 4. Receive delivery and setup help
 
 ### 7. Order Message Builder
