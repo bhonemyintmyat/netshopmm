@@ -18,9 +18,12 @@ const categoryVisual: Record<ProductCategory, { initials: string; gradient: stri
   Streaming: { initials: "Y", gradient: "bg-[linear-gradient(145deg,#ef4444,#991b1b)]" },
 };
 
+export type CardExpand = { direction: "left" | "right"; minHeight: number };
+
 type ProductCardProps = {
   product: Product;
   active?: boolean;
+  expand?: CardExpand;
   onActivate?: (id: string) => void;
   onDeactivate?: (id: string) => void;
   registerRef?: (id: string, node: HTMLElement | null) => void;
@@ -29,6 +32,7 @@ type ProductCardProps = {
 export default function ProductCard({
   product,
   active = false,
+  expand,
   onActivate,
   onDeactivate,
   registerRef,
@@ -68,12 +72,22 @@ export default function ProductCard({
     <article
       ref={articleRef}
       data-card-id={product.slug}
+      style={
+        active && expand
+          ? {
+              zIndex: 20,
+              width: "calc(200% + 1.25rem)",
+              minHeight: expand.minHeight,
+              marginLeft: expand.direction === "left" ? "calc(-100% - 1.25rem)" : undefined,
+            }
+          : undefined
+      }
       onClick={() => onActivate?.(product.slug)}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
-      className={`flex flex-col gap-3.5 rounded-card border p-6 transition duration-300 ${
+      className={`relative flex flex-col gap-3.5 rounded-card border p-6 transition duration-300 ${
         active
-          ? "-translate-y-1 border-neon/20 bg-[radial-gradient(420px_260px_at_92%_0%,rgba(163,230,53,0.16),transparent_65%),linear-gradient(150deg,#0a1712,#050a08)] text-[#eafff4] shadow-neon"
+          ? `${expand ? "" : "-translate-y-1"} border-neon/20 bg-[radial-gradient(420px_260px_at_92%_0%,rgba(163,230,53,0.16),transparent_65%),linear-gradient(150deg,#0a1712,#050a08)] text-[#eafff4] shadow-neon`
           : "border-line bg-paper shadow-soft"
       }`}
     >
