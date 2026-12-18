@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import PackageToggle from "./PackageToggle";
 import { ArrowRightIcon, BoltIcon, ShieldCheckIcon } from "./icons";
 import { usePackageText, useProductText } from "./ProductCopy";
@@ -20,10 +20,19 @@ const categoryVisual: Record<ProductCategory, { initials: string; gradient: stri
 
 type ProductCardProps = {
   product: Product;
-  featured?: boolean;
+  active?: boolean;
+  onActivate?: (id: string) => void;
+  onDeactivate?: (id: string) => void;
+  registerRef?: (id: string, node: HTMLElement | null) => void;
 };
 
-export default function ProductCard({ product, featured = false }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  active = false,
+  onActivate,
+  onDeactivate,
+  registerRef,
+}: ProductCardProps) {
   const { t } = useLanguage();
   const copy = useProductText(product);
   const available = isAvailable(product);
@@ -35,15 +44,37 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
   const pack = product.packages[selected];
   const packText = usePackageText(pack ?? { label: "", duration: "", priceKs: 0 });
   const visual = categoryVisual[product.category];
+  const articleRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!registerRef) return;
+    registerRef(product.slug, articleRef.current);
+    return () => registerRef(product.slug, null);
+  }, [product.slug, registerRef]);
+
+  function handlePointerEnter(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType === "mouse") {
+      onActivate?.(product.slug);
+    }
+  }
+
+  function handlePointerLeave(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType === "mouse") {
+      onDeactivate?.(product.slug);
+    }
+  }
 
   return (
     <article
-      className={`flex flex-col gap-3.5 rounded-card border p-6 ${
-        featured
-          ? "border-neon/20 bg-[radial-gradient(420px_260px_at_92%_0%,rgba(163,230,53,0.16),transparent_65%),linear-gradient(150deg,#0a1712,#050a08)] text-[#eafff4] shadow-neon md:col-span-2"
-          : available
-            ? "border-line bg-paper shadow-soft"
-            : "border-dashed border-line bg-ivory-soft/40"
+      ref={articleRef}
+      data-card-id={product.slug}
+      onClick={() => onActivate?.(product.slug)}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      className={`flex flex-col gap-3.5 rounded-card border p-6 transition duration-300 ${
+        active
+          ? "-translate-y-1 border-neon/20 bg-[radial-gradient(420px_260px_at_92%_0%,rgba(163,230,53,0.16),transparent_65%),linear-gradient(150deg,#0a1712,#050a08)] text-[#eafff4] shadow-neon"
+          : "border-line bg-paper shadow-soft"
       }`}
     >
       <div className="flex items-start gap-3.5">
@@ -58,7 +89,7 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
         <div className="min-w-0">
           <p
             className={`text-[0.78rem] font-bold tracking-[0.06em] uppercase ${
-              featured ? "text-neon" : "text-emerald"
+              active ? "text-neon" : "text-emerald"
             }`}
           >
             {product.category}
@@ -72,17 +103,19 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
         <span
           className={`ml-auto shrink-0 rounded-full px-2.5 py-1 text-[0.7rem] font-extrabold tracking-wide ${
             available
-              ? featured
+              ? active
                 ? "bg-neon/15 text-neon"
                 : "bg-blue-badge text-blue-text"
-              : "border border-line bg-ivory-soft text-[#6b5d2f]"
+              : active
+                ? "border border-neon/25 bg-neon/10 text-neon"
+                : "border border-line bg-ivory-soft text-[#6b5d2f]"
           }`}
         >
           {available ? t("k29") : t("k39")}
         </span>
       </div>
 
-      <p className={`text-sm ${featured ? "text-[#a9cbb8]" : "text-muted"}`}>{copy.description}</p>
+      <p className={`text-sm ${active ? "text-[#a9cbb8]" : "text-muted"}`}>{copy.description}</p>
 
       {available && pack ? (
         <>
@@ -90,21 +123,21 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
             packages={product.packages}
             value={selected}
             onChange={setSelected}
-            tone={featured ? "dark" : "light"}
+            tone={active ? "dark" : "light"}
             idPrefix={product.slug}
           />
 
           <div className="mt-auto flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-1">
-            <span className={`text-[1.9rem] font-extrabold tracking-tight ${featured ? "text-neon" : "text-ink"}`}>
+            <span className={`text-[1.9rem] font-extrabold tracking-tight ${active ? "text-neon" : "text-ink"}`}>
               {formatPrice(pack.priceKs)}
             </span>
-            <span className={`text-sm font-semibold ${featured ? "text-[#93bda6]" : "text-muted"}`}>
+            <span className={`text-sm font-semibold ${active ? "text-[#93bda6]" : "text-muted"}`}>
               {packText.duration}
             </span>
             {packText.note ? (
               <span
                 className={`rounded-full px-2.5 py-1 text-[0.72rem] font-extrabold ${
-                  featured ? "bg-orange/15 text-[#ffb27a]" : "bg-orange/10 text-[#92400e]"
+                  active ? "bg-orange/15 text-[#ffb27a]" : "bg-orange/10 text-[#92400e]"
                 }`}
               >
                 {packText.note}
@@ -114,13 +147,13 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
         </>
       ) : null}
 
-      <dl className={`grid gap-1.5 text-sm ${featured ? "text-[#a9cbb8]" : "text-muted"}`}>
+      <dl className={`grid gap-1.5 text-sm ${active ? "text-[#a9cbb8]" : "text-muted"}`}>
         <div className="flex items-start gap-2">
           <dt className="sr-only">{t("k52")}</dt>
           <ShieldCheckIcon
             width={16}
             height={16}
-            className={`mt-1 shrink-0 ${featured ? "text-neon" : "text-emerald"}`}
+            className={`mt-1 shrink-0 ${active ? "text-neon" : "text-emerald"}`}
           />
           <dd>{copy.warranty}</dd>
         </div>
@@ -129,7 +162,7 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
           <BoltIcon
             width={16}
             height={16}
-            className={`mt-1 shrink-0 ${featured ? "text-neon" : "text-emerald"}`}
+            className={`mt-1 shrink-0 ${active ? "text-neon" : "text-emerald"}`}
           />
           <dd>{copy.delivery}</dd>
         </div>
@@ -138,7 +171,7 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
       {available ? (
         <Link
           href={`/?product=${product.slug}&package=${selected}#order`}
-          className={`btn mt-1 w-full ${featured ? "bg-neon text-dark hover:bg-neon/90" : "btn-dark"}`}
+          className={`btn mt-1 w-full ${active ? "bg-neon text-dark hover:bg-neon/90" : "btn-dark"}`}
         >
           {t("k34")}
           <ArrowRightIcon width={17} height={17} />
@@ -147,14 +180,18 @@ export default function ProductCard({ product, featured = false }: ProductCardPr
         <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
           <Link
             href={`/?product=${product.slug}#order`}
-            className="inline-flex min-h-11 items-center gap-1.5 py-2 text-sm font-bold text-emerald hover:underline"
+            className={`inline-flex min-h-11 items-center gap-1.5 py-2 text-sm font-bold hover:underline ${
+              active ? "text-neon" : "text-emerald"
+            }`}
           >
             {t("k111")}
             <ArrowRightIcon width={16} height={16} />
           </Link>
           <Link
             href={`/products/${product.slug}`}
-            className="inline-flex min-h-11 items-center py-2 text-sm font-semibold text-muted hover:text-emerald hover:underline"
+            className={`inline-flex min-h-11 items-center py-2 text-sm font-semibold hover:underline ${
+              active ? "text-[#a9cbb8] hover:text-neon" : "text-muted hover:text-emerald"
+            }`}
           >
             {t("k112")}
           </Link>
