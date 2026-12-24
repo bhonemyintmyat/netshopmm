@@ -54,6 +54,18 @@ export const products: Product[] = [
       { label: "4B Token", duration: "Until used up", priceKs: 4000, note: "Best value", bestValue: true },
     ],
   },
+    {
+    slug: "chatgpt-plus",
+    name: "ChatGPT PLUS",
+    category: "AI",
+    status: "available",
+    shortDescription: "ChatGPT Plus on your own mail for 1 month. Unlock GPT 6.3 Astra and Skydive",
+    warranty: "Full warranty claimed by NetShop MM. Confirm details before payment.",
+    delivery: "Fast delivery after payment confirmation.",
+    packages: [
+      { label: "1 Month", duration: "1 Month", priceKs: 125000, note: "Best value", bestValue: true },
+    ],
+  },
   {
     slug: "canva-pro",
     name: "Canva Pro",
