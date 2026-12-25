@@ -186,7 +186,13 @@ export const dictionary = {
     k184: "This page is not in the shop.",
     k185: "The link may be old or mistyped. Head back to the products, or ask us directly — we will point you to the right package.",
     k186: "Browse products",
-    k187: "ChatGPT Plus on your own mail for 1 month. Unlock GPT 6.3 Astra and Skydive"
+    k187: "ChatGPT Plus on your own mail for 1 month. Unlock GPT 6.3 Astra and Skydive",
+    k188: "Own Mail Zoom Premium account with unlimited meeting duration, HD video, cloud recording, and up to 100 participants for work, online classes, and daily meetings.",
+    k189: "28 Days Warranty",
+    k190: "2 - 3 Hours after payment confirmation.",
+    k191: "28 Days",
+    k192: "Own Mail - 1 Month",
+    k193: "Shared Account - 1 Month"
   },
   my: {
     k0: "ယုံကြည်စိတ်ချရသော Digital ဆိုင်",
@@ -375,7 +381,13 @@ export const dictionary = {
     k184: "ဒီစာမျက်နှာက ဆိုင်ထဲမှာ မရှိပါဘူး။",
     k185: "Link က ဟောင်းနေတာ ဒါမှမဟုတ် မှားရိုက်ထားတာ ဖြစ်နိုင်ပါတယ်။ Product များဆီ ပြန်သွားပါ၊ ဒါမှမဟုတ် တိုက်ရိုက် မေးပါ — သင့်တော်တဲ့ package ကို ညွှန်ပြပေးပါမယ်။",
     k186: "Product များ ကြည့်ရန်",
-    k187: "ChatGPT Plus တစ်လစာကို ကိုယ်ပိုင် Email နဲ့ အသုံးပြုပြီးတော့ 6.3 Astra နဲ့ Skydive ကို အသုံးပြုလိုက်ပါ"
+    k187: "ChatGPT Plus တစ်လစာကို ကိုယ်ပိုင် Email နဲ့ အသုံးပြုပြီးတော့ 6.3 Astra နဲ့ Skydive ကို အသုံးပြုလိုက်ပါ",
+    k188: "ကိုယ်ပိုင် Mail နဲ့ Zoom Premium account — meeting အကန့်အသတ်မရှိ၊ HD video၊ cloud recording နဲ့ အစည်းအဝေးများအတွက် လူ 100 အထိ ပါဝင်ပြီး အလုပ်၊ online classes နဲ့ နေ့စဉ် meeting တွေအတွက် အသုံးပြုနိုင်ပါတယ်။",
+    k189: "ရက် 28 အာမခံ",
+    k190: "ငွေပေးချေမှု အတည်ပြုပြီးနောက် 2 - 3 နာရီအတွင်း",
+    k191: "ရက် 28",
+    k192: "ကိုယ်ပိုင် Mail - 1 လ",
+    k193: "Shared Account - 1 လ"
   },
 } as const;
 

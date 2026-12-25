@@ -9,13 +9,13 @@ import { formatPrice } from "@/lib/formatPrice";
 import { isAvailable, type Product, type ProductCategory } from "@/data/products";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
-const categoryVisual: Record<ProductCategory, { initials: string; gradient: string }> = {
-  VPN: { initials: "V", gradient: "bg-[linear-gradient(145deg,#0a7a54,#04382a)]" },
-  AI: { initials: "M", gradient: "bg-[linear-gradient(145deg,#38bdf8,#2563eb)]" },
-  Creator: { initials: "C", gradient: "bg-[linear-gradient(145deg,#7c3aed,#06b6d4)]" },
-  Music: { initials: "S", gradient: "bg-[linear-gradient(145deg,#16a34a,#065f46)]" },
-  Study: { initials: "D", gradient: "bg-[linear-gradient(145deg,#84cc16,#15803d)]" },
-  Streaming: { initials: "Y", gradient: "bg-[linear-gradient(145deg,#ef4444,#991b1b)]" },
+const categoryVisual: Record<ProductCategory, { gradient: string }> = {
+  VPN: { gradient: "bg-[linear-gradient(145deg,#0a7a54,#04382a)]" },
+  AI: { gradient: "bg-[linear-gradient(145deg,#38bdf8,#2563eb)]" },
+  Creator: { gradient: "bg-[linear-gradient(145deg,#7c3aed,#06b6d4)]" },
+  Music: { gradient: "bg-[linear-gradient(145deg,#16a34a,#065f46)]" },
+  Study: { gradient: "bg-[linear-gradient(145deg,#84cc16,#15803d)]" },
+  Streaming: { gradient: "bg-[linear-gradient(145deg,#ef4444,#991b1b)]" },
 };
 
 export type CardExpand = { direction: "left" | "right"; minHeight: number };
@@ -98,7 +98,7 @@ export default function ProductCard({
             available ? "" : "opacity-70 saturate-50"
           }`}
         >
-          {visual.initials}
+          {product.name.trim().charAt(0).toUpperCase()}
         </span>
         <div className="min-w-0">
           <p

@@ -63,7 +63,8 @@ export const products: Product[] = [
     warranty: "Full warranty claimed by NetShop MM. Confirm details before payment.",
     delivery: "Fast delivery after payment confirmation.",
     packages: [
-      { label: "1 Month", duration: "1 Month", priceKs: 125000, note: "Best value", bestValue: true },
+      { label: "Own Mail - 1 Month", duration: "1 Month", priceKs: 125000, note: "Best value", bestValue: true },
+      { label: "Shared Account - 1 Month", duration: "1 Month", priceKs: 30000 },
     ],
   },
   {
@@ -115,6 +116,18 @@ export const products: Product[] = [
     warranty: "To be confirmed before launch.",
     delivery: "Coming soon.",
     packages: [],
+  },
+    {
+    slug: "zoom-premium",
+    name: "Zoom Premium",
+    category: "Study",
+    status: "available",
+    shortDescription: "Own Mail Zoom Premium account with unlimited meeting duration, HD video, cloud recording, and up to 100 participants for work, online classes, and daily meetings.",
+    warranty: "28 Days Warranty",
+    delivery: "2 - 3 Hours after payment confirmation.",
+    packages: [
+      { label: "28 Days", duration: "28 Days", priceKs: 25000, note: "Best value", bestValue: true },
+    ],
   },
   {
     slug: "duolingo-super",
